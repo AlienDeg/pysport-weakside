@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OBMV: valuing off-ball movement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1f1f1d; --muted:#6b6a66; --line:#c9c6bf; --court:#fbfaf7; --panel:#f6f5f2; --blue:#1b64be; --red:#c62a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+  header { padding:14px 22px 6px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:8px 22px 10px; border-bottom:1px solid #eee; font-size:13px; }
+  .controls label { color:var(--muted); }
+  select, button { font:inherit; font-size:13px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  button { cursor:pointer; min-width:34px; }
+  button:hover, select:hover { border-color:#999; }
+  main { display:flex; gap:22px; padding:14px 22px; align-items:flex-start; flex-wrap:wrap; }
+  #courtWrap { position:relative; }
+  canvas { display:block; border:1px solid var(--line); border-radius:4px; background:var(--court); }
+  #scrub { width:100%; margin-top:8px; }
+  .ticks { position:relative; height:8px; }
+  .ticks span { position:absolute; top:0; width:2px; height:8px; background:#999; }
+  .ticks span.on { background:var(--ink); }
+  aside { flex:1; min-width:260px; max-width:360px; font-size:13.5px; line-height:1.45; }
+  .card { background:var(--panel); border-radius:8px; padding:12px 14px; margin-bottom:12px; }
+  .card h2 { font-size:14px; margin:0 0 6px; }
+  .big { font-size:26px; font-weight:700; }
+  .muted { color:var(--muted); }
+  .row { display:flex; justify-content:space-between; gap:8px; }
+  .legendbar { height:12px; border-radius:3px; background:linear-gradient(90deg,#c62a2b,#f3a7a7,#efefef,#84b9f3,#1b64be); margin:6px 0 2px; }
+  .legendbar.value { background:linear-gradient(90deg,#440154,#472d7b,#3b528b,#2c728e,#21918c,#28ae80,#5ec962,#addc30,#fde725); }
+  .key { display:inline-flex; align-items:center; gap:6px; margin-right:12px; white-space:nowrap; }
+  .sw { width:12px; height:12px; border-radius:50%; display:inline-block; }
+  .tri { width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:11px solid var(--ink); display:inline-block; }
+  #empty { padding:40px 22px; color:var(--muted); display:none; }
+  kbd { font-size:11px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OBMV: valuing off-ball movement</h1>
+  <div class="sub">Pick a play and an off-ball player. At every read (every 0.4 s) the shaded area shows every spot he can reach in the next 1.2 s, coloured by the expected points of the offense's next pass if he goes there, with the defense reacting. The brighter the colour, the more valuable the spot among his options at that moment: yellow is best, purple is worst.</div>
+</header>
+
+<div class="controls">
+  <label>Play <select id="play"></select></label>
+  <label>Player <select id="player"></select></label>
+  <button id="prev" title="Previous read (←)">⏮</button>
+  <button id="toggle" title="Play / pause (space)">▶</button>
+  <button id="next" title="Next read (→)">⏭</button>
+  <label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  <label><input type="checkbox" id="pause" checked> pause on each read</label>
+  <label>Colour <select id="mode"><option value="value" selected>value of each spot</option><option value="diff">compared with his real move</option></select></label>
+  <label><input type="checkbox" id="all"> all players' best moves</label>
+</div>
+
+<div id="empty">No plays found. Export some first: <code>python -m tool.build</code> (see README), then reload this page.</div>
+
+<main id="app">
+  <div id="courtWrap">
+    <canvas id="court" width="620" height="590" aria-label="Court"></canvas>
+    <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Time">
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <aside>
+    <div class="card">
+      <div class="row"><h2 id="pname">–</h2><span class="muted" id="clock">–</span></div>
+      <div class="muted" id="match">–</div>
+    </div>
+    <div class="card" id="readCard">
+      <h2>This read</h2>
+      <div class="row"><span>Best move vs his real move</span><span class="big" id="gain">–</span></div>
+      <div class="row"><span>Look at his catch spot</span><span id="look">–</span></div>
+      <div class="row"><span>Offense's next pass, as played</span><span id="value">–</span></div>
+      <div class="muted" id="readNote" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h2>How to read it</h2>
+      <div class="legendbar value" id="bar"></div>
+      <div class="row muted"><span id="lo">worse</span><span id="mid"></span><span id="hi">better</span></div>
+      <div style="margin-top:8px">
+        <span class="key"><b style="font-size:16px">★</b> best move</span>
+        <span class="key"><span style="border-top:2px dashed var(--ink);width:18px;display:inline-block"></span> his real move</span><br>
+        <span class="key"><span class="sw" style="background:#257de0"></span> offense</span>
+        <span class="key"><span class="tri"></span> defense</span>
+        <span class="key"><span class="sw" style="background:#f47230;width:8px;height:8px"></span> ball</span>
+      </div>
+      <p class="muted" style="margin:8px 0 0">Values are points of the offense's next pass (who gets it × how good the shot from the catch spot is), 1.2 s later, with a learned defense reacting to each move. Clock: seconds since the ball crossed half-court. Keys: <kbd>space</kbd> play/pause, <kbd>←</kbd>/<kbd>→</kbd> previous/next read.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- geometry (feet, attack frame: hoop at x = +40.75)
+const HALF_L = 45.93, HALF_W = 24.61, THREE_R = 22.15, CORNER_Y = 21.65, PAINT_L = 19.03, PAINT_HW = 8.04, HOOP_X = 40.75;
+const STEP = 10;                                   // frames per read window (0.4 s at 25 fps)
+const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"];
+const cv = document.getElementById("court"), ctx = cv.getContext("2d");
+const PAD = 10, S = (cv.width - 2 * PAD) / (2 * HALF_W);          // px per ft
+// court x (toward the hoop) is drawn vertically with the hoop at the top; court y horizontally
+const px = (x, y) => [PAD + (y + HALF_W) * S, PAD + (HALF_L - x) * S];
+
+// diverging palette: red (worse) - grey - blue (better), same as the write-up figures
+const STOPS = [[198,42,43],[243,167,167],[239,239,239],[132,185,243],[27,100,190]];
+// viridis: dark purple (low value) - yellow (high value)
+const SEQ = [[68,1,84],[71,45,123],[59,82,139],[44,114,142],[33,145,140],[40,174,128],[94,201,98],[173,220,48],[253,231,37]];
+function seqColor(t) {                              // t in [0, 1]
+  t = Math.max(0, Math.min(1, t)) * (SEQ.length - 1);
+  const i = Math.min(SEQ.length - 2, Math.floor(t)), f = t - i;
+  return [0, 1, 2].map(k => Math.round(SEQ[i][k] + (SEQ[i + 1][k] - SEQ[i][k]) * f));
+}
+const valueMode = () => document.getElementById("mode").value === "value";
+
+// colour scale of one read: his least to his most valuable reachable spot (at least 0.10 points wide, so that a read
+// where every spot is worth about the same looks flat)
+function readScale(m, qlim) {
+  let lo = Infinity, hi = -Infinity;
+  for (const v of decode(m.surf)) if (v !== -128) { const x = m.value + v / 127 * qlim; lo = Math.min(lo, x); hi = Math.max(hi, x); }
+  return hi < lo ? [m.value - 0.05, m.value + 0.05] : [Math.min(lo, hi - 0.1), Math.max(hi, m.value + m.gain)];
+}
+function setLegend(p, m) {
+  const v = valueMode();
+  el("bar").classList.toggle("value", v);
+  el("mid").textContent = v ? "" : "same as his real move";
+  if (!v) { el("lo").textContent = "−" + p.lim.toFixed(2); el("hi").textContent = "+" + p.lim.toFixed(2); return; }
+  const c = m ? readScale(m, p.qlim) : null;
+  el("lo").textContent = "least valuable" + (c ? " (" + c[0].toFixed(2) + ")" : "");
+  el("hi").textContent = "most valuable" + (c ? " (" + c[1].toFixed(2) + ")" : "");
+}
+
+function divColor(v) {                              // v in [-1, 1]
+  const t = (Math.max(-1, Math.min(1, v)) + 1) / 2 * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i;
+  const a = STOPS[i], b = STOPS[i + 1];
+  return [0, 1, 2].map(k => Math.round(a[k] + (b[k] - a[k]) * f));
+}
+
+// ---------------------------------------------------------------- state
+const state = { play: null, player: 0, fi: 0, playing: false, hold: 0, last: 0 };
+const el = id => document.getElementById(id);
+const surfCache = new Map();
+
+function decode(surf) {                               // base64 int8 raster -> Int8Array (nx * ny, x-major)
+  const key = surf.q;
+  if (!surfCache.has(key)) {
+    const bin = atob(surf.q), a = new Int8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) a[i] = (bin.charCodeAt(i) << 24) >> 24;
+    surfCache.set(key, a);
+  }
+  return surfCache.get(key);
+}
+
+// ---------------------------------------------------------------- drawing
+function drawCourt() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#fbfaf7"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = "#c9c6bf"; ctx.lineWidth = 1.3;
+  const [ax, ay] = px(HALF_L, -HALF_W), [bx, by] = px(0, HALF_W);
+  ctx.strokeRect(ax, ay, bx - ax, by - ay);
+  const [p1x, p1y] = px(HALF_L, -PAINT_HW), [p2x, p2y] = px(HALF_L - PAINT_L, PAINT_HW);
+  ctx.strokeRect(p1x, p1y, p2x - p1x, p2y - p1y);
+  const a = Math.asin(CORNER_Y / THREE_R), [hx, hy] = px(HOOP_X, 0);
+  ctx.beginPath(); ctx.arc(hx, hy, THREE_R * S, Math.PI / 2 - a, Math.PI / 2 + a); ctx.stroke();
+  const ya = HOOP_X - THREE_R * Math.cos(a);
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(...px(ya, s * CORNER_Y)); ctx.lineTo(...px(HALF_L, s * CORNER_Y)); ctx.stroke(); }
+  ctx.strokeStyle = "#6b6a66"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(hx, hy, 0.75 * S, 0, 2 * Math.PI); ctx.stroke();
+}
+
+function drawSurface(m, lim, qlim) {
+  const s = m.surf, q = decode(s);
+  const sc = readScale(m, qlim), off = document.createElement("canvas");
+  off.width = s.ny; off.height = s.nx;                             // one pixel per 1 ft cell, hoop side on top
+  const o = off.getContext("2d"), img = o.createImageData(s.ny, s.nx);
+  for (let ix = 0; ix < s.nx; ix++) for (let iy = 0; iy < s.ny; iy++) {
+    const v = q[ix * s.ny + iy], n = 4 * ((s.nx - 1 - ix) * s.ny + iy);
+    if (v === -128) continue;
+    const c = valueMode() ? seqColor((m.value + v / 127 * qlim - sc[0]) / (sc[1] - sc[0])) : divColor(v / 127 * qlim / lim);
+    img.data.set([c[0], c[1], c[2], 235], n);
+  }
+  o.putImageData(img, 0, 0);
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  const [cx, cy] = px(s.x0 + s.nx - 0.5, s.y0 - 0.5);              // top-left corner of the raster on the court
+  ctx.drawImage(off, cx, cy, s.ny * S, s.nx * S); ctx.restore();
+}
+
+function path(pts, color, width, dash) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.lineCap = "round";
+  ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, ...px(p[0], p[1]))); ctx.stroke(); ctx.restore();
+}
+
+function star(x, y, r, fill) {
+  const [cx, cy] = px(x, y);
+  ctx.save(); ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); }
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = "#1f1f1d"; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+}
+
+function label(text, x, y, dy) {
+  const [cx, cy] = px(x, y);
+  ctx.font = "600 12px -apple-system,Helvetica,Arial"; const w = ctx.measureText(text).width;
+  ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.fillRect(cx - w / 2 - 3, cy + dy - 10, w + 6, 14);
+  ctx.fillStyle = "#1f1f1d"; ctx.textAlign = "center"; ctx.fillText(text, cx, cy + dy + 1);
+}
+
+function currentRead(p, f) {
+  let r = null;
+  for (const rd of p.reads) { if (rd.t <= f) r = rd; else break; }
+  return r && f - r.t < STEP ? r : null;
+}
+
+function surname(n) { return n.split(" (")[0].split(" ").slice(-1)[0]; }
+
+function draw() {
+  const p = state.play; if (!p) return;
+  const fi = state.fi, f = p.frames[fi], i = state.player;
+  drawCourt();
+  const rd = currentRead(p, f), m = rd && rd.movers[i];
+  if (m) drawSurface(m, p.lim, p.qlim);
+  if (rd && el("all").checked) {
+    for (const [k, mk] of Object.entries(rd.movers)) {
+      if (+k === i) continue;
+      path(mk.best, SERIES[k], 2); const e = mk.best[mk.best.length - 1]; star(e[0], e[1], 7, SERIES[k]);
+    }
+  }
+  if (m) {
+    path(m.real, "#fff", 4.5); path(m.real, "#1f1f1d", 2, [5, 4]);
+    path(m.best, "#fff", 5); path(m.best, "#1f1f1d", 2.6);
+    const e = m.best[m.best.length - 1]; star(e[0], e[1], 11, "#fff");
+    label(valueMode() ? (m.value + m.gain).toFixed(2) : (m.gain >= 0 ? "+" : "") + m.gain.toFixed(2), e[0], e[1], -14);
+  }
+  // defenders
+  p.D[fi].forEach(d => {
+    const [cx, cy] = px(d[0], d[1]); ctx.beginPath(); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx - 6.5, cy + 5); ctx.lineTo(cx + 6.5, cy + 5); ctx.closePath();
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = "#1f1f1d"; ctx.lineWidth = 1.3; ctx.stroke();
+  });
+  // offense
+  p.O[fi].forEach((o, k) => {
+    const [cx, cy] = px(o[0], o[1]), r = k === i ? 8.5 : 6.5;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.fillStyle = SERIES[k]; ctx.fill();
+    ctx.lineWidth = k === i ? 2.2 : 1; ctx.strokeStyle = k === i ? "#1f1f1d" : "#fff"; ctx.stroke();
+    ctx.font = "11px -apple-system,Helvetica,Arial"; ctx.fillStyle = "#1f1f1d"; ctx.textAlign = "center";
+    ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.strokeText(surname(p.players[k]), cx, cy + r + 12);
+    ctx.fillText(surname(p.players[k]), cx, cy + r + 12);
+  });
+  const b = p.B[fi], [bx, by] = px(b[0], b[1]);
+  ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, 2 * Math.PI); ctx.fillStyle = "#f47230"; ctx.fill(); ctx.strokeStyle = "#1f1f1d"; ctx.lineWidth = 0.8; ctx.stroke();
+  // side panel
+  el("clock").textContent = ((f - p.fc) / 25).toFixed(1) + " s";
+  el("scrub").value = fi;
+  const holder = rd ? rd.holder : null;
+  setLegend(p, m);
+  if (m) {
+    el("gain").textContent = (m.gain >= 0 ? "+" : "") + m.gain.toFixed(2);
+    el("gain").style.color = m.gain > 0.02 ? "var(--blue)" : "var(--ink)";
+    el("look").textContent = `${m.look[0].toFixed(2)} → ${m.look[1].toFixed(2)} pts`;
+    el("value").textContent = m.value.toFixed(2) + " pts";
+    el("readNote").textContent = m.gain < 0.02 ? "He is on (or very close to) his best move." : "";
+  } else {
+    ["gain", "look", "value"].forEach(k => el(k).textContent = "–"); el("gain").style.color = "var(--ink)";
+    el("readNote").textContent = holder === i ? `${surname(p.players[i])} has the ball: no off-ball read.` :
+      "No read now: the ball is moving (a pass or a shot), or the read window is over.";
+  }
+  [...el("ticks").children].forEach(s => s.classList.toggle("on", rd && +s.dataset.t === rd.t));
+}
+
+// ---------------------------------------------------------------- playback
+function tick(now) {
+  if (state.playing && state.play) {
+    const p = state.play, dt = (now - state.last) / 1000; state.last = now;
+    if (state.hold > 0) state.hold -= dt;
+    else {
+      state.acc = (state.acc || 0) + dt * 25 / p.stride * (+el("speed").value);
+      while (state.acc >= 1 && state.hold <= 0) {
+        state.acc -= 1;
+        if (state.fi >= p.frames.length - 1) { setPlaying(false); break; }
+        state.fi++;
+        const f = p.frames[state.fi];
+        if (el("pause").checked && p.reads.some(r => r.t <= f && f < r.t + p.stride && r.movers[state.player])) { state.hold = 0.9; state.acc = 0; }
+      }
+      draw();
+    }
+  } else state.last = now;
+  requestAnimationFrame(tick);
+}
+function setPlaying(on) { state.playing = on; el("toggle").textContent = on ? "⏸" : "▶"; state.last = performance.now(); state.hold = 0; }
+function jumpRead(dir) {
+  const p = state.play, f = p.frames[state.fi];
+  const ts = p.reads.filter(r => r.movers[state.player]).map(r => r.t);
+  const cur = currentRead(p, f), ref = cur ? cur.t : f;           // the read on screen counts as "here"
+  const t = dir > 0 ? ts.find(x => x > ref) : [...ts].reverse().find(x => x < ref);
+  if (t === undefined) return;
+  state.fi = p.frames.findIndex(x => x >= t); setPlaying(false); draw();
+}
+
+// ---------------------------------------------------------------- loading
+function loadScript(src) { return new Promise((ok, err) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = err; document.head.appendChild(s); }); }
+
+async function selectPlay(id) {
+  window.OFFBALL_PLAYS = window.OFFBALL_PLAYS || {};
+  if (!window.OFFBALL_PLAYS[id]) await loadScript(`data/${id}.js`);
+  const p = window.OFFBALL_PLAYS[id]; state.play = p; state.fi = 0; setPlaying(false);
+  el("match").textContent = `${p.offense} on offense vs ${p.defense} · ${p.chance_id} · ${p.pts} pts`;
+  const counts = p.players.map((_, k) => p.reads.filter(r => r.movers[k]).length);
+  const featured = (window.OFFBALL_INDEX.find(r => r.chance_id === id) || {}).player;
+  const best = featured !== undefined ? featured : counts.indexOf(Math.max(...counts));
+  el("player").innerHTML = p.players.map((n, k) => `<option value="${k}" ${counts[k] ? "" : "disabled"}>${n}${counts[k] ? "" : " (no reads)"}</option>`).join("");
+  el("player").value = best; state.player = best;
+  el("scrub").max = p.frames.length - 1;
+  el("ticks").innerHTML = p.reads.map(r => `<span data-t="${r.t}" style="left:${(p.frames.findIndex(x => x >= r.t) / (p.frames.length - 1) * 100).toFixed(2)}%"></span>`).join("");
+  el("pname").textContent = p.players[best];
+  draw();
+}
+
+async function init() {
+  try { await loadScript("data/index.js"); } catch (e) { window.OFFBALL_INDEX = []; }
+  const idx = window.OFFBALL_INDEX || [];
+  if (!idx.length) { el("empty").style.display = "block"; el("app").style.display = "none"; return; }
+  el("play").innerHTML = idx.map(r => `<option value="${r.chance_id}">${r.label ? r.label + " — " : ""}${r.offense} vs ${r.defense} · ${r.pts} pts</option>`).join("");
+  el("play").onchange = e => selectPlay(e.target.value);
+  el("player").onchange = e => { state.player = +e.target.value; el("pname").textContent = state.play.players[state.player]; draw(); };
+  el("mode").onchange = draw;
+  el("toggle").onclick = () => { if (state.fi >= state.play.frames.length - 1) state.fi = 0; setPlaying(!state.playing); };
+  el("prev").onclick = () => jumpRead(-1); el("next").onclick = () => jumpRead(1);
+  el("scrub").oninput = e => { state.fi = +e.target.value; setPlaying(false); draw(); };
+  el("all").onchange = draw;
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.code === "Space") { e.preventDefault(); el("toggle").click(); }
+    if (e.code === "ArrowRight") jumpRead(1);
+    if (e.code === "ArrowLeft") jumpRead(-1);
+  });
+  await selectPlay(idx[0].chance_id);
+  requestAnimationFrame(tick);
+}
+init();
+</script>
+</body>
+</html>

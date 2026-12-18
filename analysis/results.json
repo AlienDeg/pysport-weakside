@@ -1,0 +1,301 @@
+{
+ "ablation": {
+  "games": 10,
+  "segments": 9008,
+  "error_ft_1_2s_with_attention": 1.3845,
+  "error_ft_1_2s_without_attention": 1.3948,
+  "error_ft_1_2s_difference_ci": [
+   0.0032,
+   0.0174
+  ],
+  "games_better_with_attention_1_2s": 8,
+  "error_ft_4s_with_attention": 3.1677,
+  "error_ft_4s_without_attention": 3.223,
+  "error_ft_4s_difference_ci": [
+   0.04,
+   0.07
+  ],
+  "games_better_with_attention_4s": 10
+ },
+ "coordination": {
+  "games": 10,
+  "reads_for_collisions": 16261,
+  "reads_with_collision_real": 0.0753,
+  "reads_with_collision_individual_bests": 0.2906,
+  "reads_with_collision_individual_bests_ci": [
+   0.2778,
+   0.3042
+  ],
+  "reads_for_plans": 3814,
+  "all_at_once_mean": 0.2843,
+  "solo_gains_sum_mean": 0.4472,
+  "best_single_mover_mean": 0.2558,
+  "together_mean": 0.4006,
+  "together_mean_ci": [
+   0.3805,
+   0.4214
+  ],
+  "together_beats_all_at_once": 0.9591,
+  "games_together_beats_all_at_once": 10,
+  "all_at_once_below_best_single": 0.3579,
+  "together_reads_with_collision": 0.0016
+ },
+ "ghost_check": {
+  "games": 10,
+  "player_reads": 65044,
+  "ghost_minus_real_mean": 0.0169,
+  "ghost_minus_real_mean_ci": [
+   -0.0442,
+   0.0729
+  ],
+  "correlation": 0.9023,
+  "mean_abs_error": 1.3428,
+  "ghost_minus_real_by_move": {
+   "away (> 4 ft)": 0.37,
+   "away 0\u20134": 0.06,
+   "toward 0\u20134": -0.12,
+   "toward 4\u20138": -0.02,
+   "toward 8\u201312": 0.05,
+   "toward > 12 ft": 0.16
+  },
+  "ghost_minus_real_ending_within_10ft_of_rim": 0.0982
+ },
+ "look_check": {
+  "games": 10,
+  "shots": 1407,
+  "shots_not_fouled": 1264,
+  "r2_vs_shot_quality": 0.547,
+  "logloss_on_makes_shot_quality_trained": 0.6368,
+  "logloss_on_makes_make_trained": 0.6591,
+  "logloss_difference_ci": [
+   -0.0318,
+   -0.0134
+  ],
+  "games_shot_quality_trained_better": 10
+ },
+ "look_map": {
+  "games": 10,
+  "attacker_spots": 180135,
+  "points_by_zone": {
+   "rim (within 5 ft)": 1.23,
+   "paint and short (5-10 ft)": 1.05,
+   "midrange (2s beyond 10 ft)": 0.78,
+   "corner three": 1.13,
+   "above-the-break three (within 27 ft)": 1.06
+  },
+  "spots_by_zone": {
+   "rim (within 5 ft)": 5832,
+   "paint and short (5-10 ft)": 13122,
+   "midrange (2s beyond 10 ft)": 40371,
+   "corner three": 46382,
+   "above-the-break three (within 27 ft)": 31463
+  }
+ },
+ "pass_check": {
+  "games": 10,
+  "passes": 3012,
+  "corr_spot_realized": 0.9025,
+  "corr_spot_realized_ci": [
+   0.888,
+   0.916
+  ],
+  "corr_ev_realized": 0.9458,
+  "corr_ev_realized_ci": [
+   0.9357,
+   0.9545
+  ],
+  "corr_at_catch_realized": 0.9465,
+  "corr_at_catch_realized_ci": [
+   0.9352,
+   0.9558
+  ],
+  "games_ev_closer_than_spot": 10
+ },
+ "pass_example": {
+  "game": "184439",
+  "frame": 69347,
+  "options": {
+   "Trey Lyles (#0)": {
+    "pass_probability": 0.23,
+    "look_points": 0.91,
+    "rim_distance_ft": 24.0,
+    "received": false
+   },
+   "Walter Tavares (#22)": {
+    "pass_probability": 0.49,
+    "look_points": 1.78,
+    "rim_distance_ft": 4.5,
+    "received": false
+   },
+   "Sergio Llull (#23)": {
+    "pass_probability": 0.26,
+    "look_points": 0.4,
+    "rim_distance_ft": 36.4,
+    "received": true
+   },
+   "Alberto Abalde (#6)": {
+    "pass_probability": 0.02,
+    "look_points": 1.16,
+    "rim_distance_ft": 24.2,
+    "received": false
+   }
+  },
+  "pass_value": 1.21
+ },
+ "shooters": {
+  "games": 10,
+  "assisted_shots": 505,
+  "shooter_percentile": 0.6572,
+  "teammates_percentile": 0.6438,
+  "shooter_percentile_made": 0.6683,
+  "shooter_percentile_missed": 0.6503
+ },
+ "sources": {
+  "games": 10,
+  "reads_skillcorner": 16261,
+  "reads_tracking_only": 14963,
+  "scoreable_time_recovered": 0.8551,
+  "scoreable_time_recovered_other_games": 0.8535,
+  "scoreable_time_recovered_by_game": {
+   "114086": 0.875,
+   "114099": 0.837,
+   "114169": 0.865,
+   "114234": 0.875,
+   "114243": 0.859,
+   "178442": 0.868,
+   "179612": 0.803,
+   "184439": 0.816,
+   "188630": 0.878,
+   "191313": 0.875
+  },
+  "tracking_only_time_outside_skillcorner": 0.0805,
+  "tracking_only_time_outside_skillcorner_other_games": 0.0867,
+  "move_values": {
+   "games": [
+    "184439",
+    "188630",
+    "191313"
+   ],
+   "skillcorner": {
+    "player_reads": 20100,
+    "real_percentile_mean": 0.638,
+    "best_minus_real_median": 0.061
+   },
+   "tracking_only": {
+    "player_reads": 18404,
+    "real_percentile_mean": 0.634,
+    "best_minus_real_median": 0.062
+   }
+  },
+  "matchups_top1": {
+   "fitted_on_tags": 0.8467905022357136,
+   "published_weights_no_tags": 0.8430778816692467,
+   "nearest_attacker": 0.7384670777391987,
+   "games_published_beats_nearest": 10
+  }
+ },
+ "summary": {
+  "games": 10,
+  "reads": 16261,
+  "player_reads": 65044,
+  "moves_per_player_read": 73.3029,
+  "spread_median": 0.2927,
+  "best_minus_real_median": 0.0621,
+  "best_minus_real_median_ci": [
+   0.0589,
+   0.0653
+  ],
+  "best_minus_real_mean": 0.1113,
+  "real_percentile_mean": 0.6374,
+  "real_percentile_mean_ci": [
+   0.6285,
+   0.6466
+  ],
+  "real_percentile_by_game": {
+   "114086": 0.626,
+   "114099": 0.632,
+   "114169": 0.667,
+   "114234": 0.618,
+   "114243": 0.628,
+   "178442": 0.629,
+   "179612": 0.655,
+   "184439": 0.623,
+   "188630": 0.643,
+   "191313": 0.649
+  },
+  "real_in_top_decile": 0.1387,
+  "real_beats_stop": 0.5623,
+  "split_half_r_pct": 0.5546,
+  "split_half_players": 162,
+  "split_half_r_pct_adj": 0.3531,
+  "chance_pts_on_percentile": {
+   "slope": 1.258,
+   "lo": 0.6703,
+   "hi": 1.7752,
+   "games_same_sign": 8,
+   "chances": 1383
+  },
+  "chance_sq_on_percentile": {
+   "slope": 0.035,
+   "lo": -0.0641,
+   "hi": 0.1124,
+   "games_same_sign": 6,
+   "chances": 1028
+  }
+ },
+ "when": {
+  "games": 10,
+  "player_reads": 65044,
+  "rim_cut_reachable": 0.6101,
+  "cut_value_angle_under_60": 0.2359,
+  "cut_value_angle_over_150": 0.0543,
+  "cut_value_split_attention_over_0_8": 0.1661,
+  "cut_value_split_attention_under_0_2": 0.0355,
+  "took_angle_under_60": 0.0238,
+  "gap_vs_angle_coef_ratio": 0.3579,
+  "cut_value_per_sd": {
+   "def_gap": {
+    "coef": -0.0097,
+    "lo": -0.0132,
+    "hi": -0.0063,
+    "games_same_sign": 10
+   },
+   "angle": {
+    "coef": -0.0271,
+    "lo": -0.0295,
+    "hi": -0.0245,
+    "games_same_sign": 10
+   },
+   "def_H": {
+    "coef": 0.0103,
+    "lo": 0.0075,
+    "hi": 0.0139,
+    "games_same_sign": 10
+   },
+   "G_eff": {
+    "coef": -0.0037,
+    "lo": -0.0079,
+    "hi": 0.0015,
+    "games_same_sign": 7
+   },
+   "rim_dist": {
+    "coef": -0.0299,
+    "lo": -0.0319,
+    "hi": -0.0282,
+    "games_same_sign": 10
+   },
+   "ball_dist": {
+    "coef": -0.0463,
+    "lo": -0.0525,
+    "hi": -0.0392,
+    "games_same_sign": 10
+   },
+   "speed": {
+    "coef": 0.0038,
+    "lo": 0.0021,
+    "hi": 0.0057,
+    "games_same_sign": 9
+   }
+  }
+ }
+}

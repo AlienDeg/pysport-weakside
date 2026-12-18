@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Where should you go without the ball?</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  html,body{background:#fff !important;color:#1f2328 !important;color-scheme:light}
+  body{max-width:820px;margin:2rem auto;padding:0 1rem;font-family:-apple-system,Helvetica,Arial,sans-serif;line-height:1.6}
+  img{max-width:100%}figcaption{font-size:.9em;color:#555;text-align:center}
+  table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:.3rem .7rem}
+  code{background:#f3f3f3;color:#1f2328}
+  </style>
+  <script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,theme:"default"});</script>
+  <style>
+  /* stage colours = the boxes in figures/pipeline.png (pipeline_fig.py: ST) */
+  .stage{margin:1.6rem 0}
+  .stage h2{color:var(--c)}
+  .stage h3{color:var(--c)}
+  .s1{--c:#a87600;--t:#fdf0c8}.s2{--c:#00936f;--t:#cdf3ea}.s3{--c:#1f6ac0;--t:#d6e6fa}.s4{--c:#8e44ad;--t:#f3dcfa}
+  .c1,.c2,.c3,.c4{font-weight:600;padding:0 .3rem;border-radius:4px}
+  .c1{color:#a87600;background:#fdf0c8}.c2{color:#00936f;background:#cdf3ea}.c3{color:#1f6ac0;background:#d6e6fa}.c4{color:#8e44ad;background:#f3dcfa}
+  </style>
+  <style>.note{background:#f6f7f9;border:1px solid #e3e6ea;border-radius:8px;padding:.2rem 1.1rem;margin:1.4rem 0;font-size:.95em}</style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h1 id="where-should-you-go-without-the-ball">Where should you go
+without the ball?</h1>
+<h1 id="introduction">Introduction</h1>
+<p><strong>What makes an off-ball move good?</strong> The usual answer
+is “he got open”: the closest defender is far away. That answer measures
+the defender, not the move. It doesn’t say <em>where</em> he should have
+gone, what the defense would have done about it, or whether the ball
+could ever reach him there.</p>
+<p>Take one play. Gran Canaria against Baskonia. Louis Labeyrie (#21)
+sets an off-ball screen on the left wing for Kassius Robertson (#30),
+and Robertson’s defender, Trent Forrest, trails him over the top.</p>
+<p>Freeze it 0.7 s after the screen. Robertson flares back out toward
+the top of the arc. If he had curled tight toward the elbow instead, a
+pass to him would have been worth <strong>1.31 points instead of
+0.95</strong>, and the offense’s next pass <strong>+0.17</strong> points
+better, with the defense allowed to react. Every move that takes him
+back out is red.</p>
+<figure>
+<img
+src="figures/surface_chance-114086-2-55_32336_still.png"
+alt="Every spot Kassius Robertson can reach in the next 1.2 s after the screen, coloured by how much better (blue) or worse (red) the offense would be than with what he did. Star: best move. Dashed: his real path." />
+<figcaption aria-hidden="true">Every spot Kassius Robertson can reach in
+the next 1.2 s after the screen, coloured by how much better (blue) or
+worse (red) the offense would be than with what he did. Star: best move.
+Dashed: his real path.</figcaption>
+</figure>
+<p>There is a catch. At the same moment, Kur Kuath’s (#23) best move is
+<strong>the same spot</strong>. Each is right on his own; together they
+would be standing on each other’s toes. The possession ends with
+nothing.</p>
+<p><strong>To value an off-ball move, we need four
+components:</strong></p>
+<ol type="1">
+<li><span class="c1">Look value</span>: what would a shot from the spot
+he moves to be worth?</li>
+<li><span class="c2">Pass value</span>: how likely is the ball to get to
+that spot, and what is the look worth when it does?</li>
+<li><span class="c3">Defense</span>: these are hypothetical moves, so we
+have to account for how the defense would react to them. We use
+coverage, Franks’ measure of who is guarding whom, to train a model that
+moves the defenders.</li>
+<li><span class="c4">Off-ball movement</span>: combine the three to
+value every move he could make, against the one he made.</li>
+</ol>
+<figure>
+<img src="figures/pipeline.png"
+alt="How the four components come together. Coloured boxes are models, white boxes are features, dashed arrows are a model’s output." />
+<figcaption aria-hidden="true">How the four components come together.
+Coloured boxes are models, white boxes are features, dashed arrows are a
+model’s output.</figcaption>
+</figure>
+<p>What we find: a <strong>move-value surface</strong> for any player at
+any moment, a map of where he should go in the next 1.2 s with the
+defense reacting. Two notes fall out of it: players’ individual best
+moves often collide, and a cut is worth the most when the defender has
+left the line between his man and the ball.</p>
+<h1 id="data">Data</h1>
+<p>SkillCorner tracking (25 Hz) and events for 10 ACB games. We use
+every live half-court frame, every 0.4 s, where the same player holds
+the ball for the next 1.2 s: <strong>16,261 moments and 65,044 off-ball
+player-moments</strong>.</p>
+<p>Every model is <strong>held out by game</strong>. The look, pass and
+defense models never see the game they are scored on, so a result only
+counts if it holds on games the models weren’t fit on:</p>
+<p><img
+src="figures/held_out_games.png" /></p>
+<h1 id="four-components-to-value-a-move">Four components to value a
+move</h1>
+<section id="look-value-what-is-a-shot-worth" class="stage s1">
+<h2>1) Look value: What is a shot worth?</h2>
+<p>A frame-level shot-make model scores a catch-and-shoot from any spot,
+against the defense around it. It is trained on SkillCorner’s
+<strong>shotQuality</strong>, their estimate of the make probability,
+rather than on makes and misses: the same information with far less
+noise. Look value = P(make) × 2 or 3 points.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Variables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shooter</td>
+<td>distance and angle to the rim; speed, acceleration, direction of
+motion relative to the rim</td>
+</tr>
+<tr>
+<td>Closest teammate</td>
+<td>distance, angle, speed, acceleration, direction of motion relative
+to the shooter</td>
+</tr>
+<tr>
+<td>Closest defender</td>
+<td>distance, angle, speed, acceleration, direction of motion relative
+to the shooter</td>
+</tr>
+<tr>
+<td>Second-closest defender</td>
+<td>distance, angle, speed, acceleration, direction of motion relative
+to the shooter</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>shot clock, period, dribbles before the shot (0 at a catch), rim
+distance × shot clock</td>
+</tr>
+</tbody>
+</table>
+<p>A gradient-boosted model (xgboost) on these 32 inputs.
+<strong>Check:</strong> on 1,407 held-out shots it explains 55% of the
+variance in shotQuality, and on real makes it beats the same model
+trained on makes and misses in <strong>10 of 10</strong> games (log-loss
+0.637 vs 0.659).</p>
+<p>Scored at every attacker’s spot in every frame, it has learned the
+shape of a modern shot chart: about 1.3–1.4 points at the rim, 1.1–1.2
+in the corners, 1.0 above the break, 0.7 in the midrange.</p>
+<p><img
+src="figures/look_map.png" /></p>
+<p>The look only sees distances. Who is guarding whom comes in with the
+defense model (3).</p>
+</section>
+<section id="pass-value-what-is-the-value-of-a-pass" class="stage s2">
+<h2>2) Pass value: What is the value of a pass?</h2>
+<p>Two models answer the passer’s question:</p>
+<ul>
+<li><strong>Who gets the pass:</strong> a logit over the four teammates,
+from pass length, the passing lane, the closest defender, and each
+teammate’s position and velocity.</li>
+<li><strong>Where he catches it:</strong> a moving receiver doesn’t
+catch the ball where he stands. A catch-location model spreads each
+receiver over the spots where he would catch it.</li>
+</ul>
+<p><span class="math display">\[\text{pass value} = \sum_{k=1}^{4}
+P(\text{pass to } k) \times \mathbb{E}\big[\text{look value at }
+k\text{&#39;s catch spot}\big]\]</span></p>
+<p>One pass, Real Madrid against Tenerife. Walter Tavares (#22) is alone
+under the rim: the model gives him <strong>49%</strong> of the pass and
+<strong>1.78 points</strong> at his catch spot. The pass value of the
+moment is 1.21. The ball goes to Sergio Llull, 36 ft out, worth
+0.40.</p>
+<figure>
+<img
+src="figures/pass_184439_69347.png"
+alt="Left: where the next catch is expected, with each teammate’s pass probability. Middle: the look value if the ball were there. Right: the two combined, the value where the ball is likely to go. ×: where the ball was caught." />
+<figcaption aria-hidden="true">Left: where the next catch is expected,
+with each teammate’s pass probability. Middle: the look value if the
+ball were there. Right: the two combined, the value where the ball is
+likely to go. ×: where the ball was caught.</figcaption>
+</figure>
+<p><strong>Check:</strong> the receiver model puts 0.57 on the real
+receiver (0.25 by chance). A receiver’s look averaged over his catch
+spots matches his look at the real catch (r = 0.95), and beats his look
+where he stood in <strong>10 of 10</strong> games.</p>
+<p><strong>The pass model is descriptive.</strong> It says where passes
+usually go, not where they should go. A move that gets a player open
+where passers never look gets little credit. Pass value also assumes a
+pass happens: it leaves out the holder’s own shot, turnovers, and what
+the receiver does after the catch (see Limits).</p>
+</section>
+<section id="defense-building-a-defensive-movement-model"
+class="stage s3">
+<h2>3) Defense: Building a defensive movement model</h2>
+<p>Moving changes the defense. This component predicts how, and it is
+where coverage and entropy come in.</p>
+<h3 id="who-is-guarding-whom">Who is guarding whom?</h3>
+<p><strong>A defender guards a point, not a man.</strong> Franks et
+al. (2015) put the spot a defender should be in to guard attacker
+<em>k</em> at a mix of the man, the ball and the hoop:</p>
+<p><span class="math display">\[\mu_k = w_o \, O_k + w_b \, B + w_h \,
+H\]</span></p>
+<p>Each defender’s attention is a softmax over the five guarding points,
+so the closest defender to a shooter can be guarding someone else.
+Fitted on SkillCorner’s matchups, our weights (0.63 / 0.14 / 0.23) land
+almost exactly on Franks’ NBA ones (0.62 / 0.11 / 0.27).</p>
+<p>From that 5×5 attention table:</p>
+<ul>
+<li><strong>Coverage G</strong> (column sum): how many defenders’ worth
+of attention is on an attacker. 1 = guarded, 2 = doubled, 0 = left
+alone. This is Franks’ <em>attention</em>, computed every frame.</li>
+<li><strong>Split attention H</strong> (row entropy): is the defender
+locked on one man or caught between two?</li>
+<li><strong>Hole</strong>: the attention missing across the off-ball
+attackers.</li>
+</ul>
+<figure>
+<img
+src="figures/explainer_coaches.gif"
+alt="A drive in coach language: the corner defender’s attention slides from his man to the driver, then the kick-out." />
+<figcaption aria-hidden="true">A drive in coach language: the corner
+defender’s attention slides from his man to the driver, then the
+kick-out.</figcaption>
+</figure>
+<p><strong>Screens split attention.</strong> On a pick, two defenders go
+to the ball handler (G 1.79), nobody rotates, and the roller catches
+with G 0.16:</p>
+<figure>
+<img
+src="figures/roll_179612_8790.gif"
+alt="Pick-and-roll: the screen pulls two defenders onto the ball handler and leaves the roller alone." />
+<figcaption aria-hidden="true">Pick-and-roll: the screen pulls two
+defenders onto the ball handler and leaves the roller
+alone.</figcaption>
+</figure>
+<p>A screen doesn’t have to beat a defender physically. It is enough to
+make two defenders unsure who has whom.</p>
+<h3 id="the-ghost-defense">The ghost defense</h3>
+<p>A neural network trained on the other nine games predicts where every
+defender goes in the next 0.4 s. It uses the positions and velocities of
+all ten players and the ball, plus <strong>coverage</strong> and split
+attention from the assignment table above, recomputed at every step:
+coverage is what tells a defender that his man is getting away. It
+<em>imitates</em> how ACB defenses react; it is not an optimal defense.
+We roll it forward three steps (1.2 s) against the new offense, then
+re-run the pass value (2) on the result.</p>
+<figure>
+<img
+src="figures/ghosts_chance-184439-2-89.gif"
+alt="The same Real Madrid possession against the real Tenerife defense (left) and the ghosts (right). Every 1.2 s, the horizon the defense model uses, the ghosts restart from the real defenders and then move on their own." />
+<figcaption aria-hidden="true">The same Real Madrid possession against
+the real Tenerife defense (left) and the ghosts (right). Every 1.2 s,
+the horizon the defense model uses, the ghosts restart from the real
+defenders and then move on their own.</figcaption>
+</figure>
+<p><strong>Check 1:</strong> adding coverage and entropy improves the
+ghosts’ prediction of real defenders in <strong>10 of 10</strong>
+held-out games.</p>
+<p><strong>Check 2:</strong> on the 65,044 moves players really made,
+the ghosts end up as close to the mover as the real defense did:
+<strong>0.02 ft apart on average</strong>, correlation 0.90, and within
+0.2 ft on hard cuts to the rim. They lag only on players moving
+<em>away</em> from the rim, where they give 0.4 ft too much room.</p>
+<p><img
+src="figures/ghost_check.png" /></p>
+</section>
+<section id="off-ball-movement-valuing-off-ball-movement"
+class="stage s4">
+<h2>4) Off-ball movement: Valuing off-ball movement</h2>
+<p><strong>Where he can go.</strong> A player can’t teleport: he has
+momentum. From his current position and velocity we push him with a
+constant acceleration for 1.2 s, in 24 directions at four strengths,
+capped at the 99th percentile of attackers’ acceleration (19.9 ft/s²)
+and speed (15.6 ft/s) in these games. Add “keep going”, “stop” and what
+he really did: about 73 moves per player-moment. The reachable area is
+lopsided: forward is cheap, reversing is expensive.</p>
+<p><strong>What each move is worth.</strong> Each move gets its own
+reaction from the defense model (3), then its pass value (2). The ball
+and the other four attackers follow the recording. We score every move
+against what the player actually did:</p>
+<p><span class="math display">\[\Delta V = \text{future pass
+value(move)} - \text{future pass value(his real move)}\]</span></p>
+<p>This credits the mover’s own look <em>and</em> what his move does for
+his teammates: if he drags a defender, someone else’s look improves.
+Mapping ΔV over every reachable spot gives the <strong>move-value
+surface</strong>, like Robertson’s in the introduction. The gap between
+a player’s best and worst reachable move is 0.29 points at the median
+moment.</p>
+</section>
+<h1 id="results">Results</h1>
+<p>Across 65,044 moments, the real move ranks at the <strong>64th
+percentile</strong> of the moves a player could reach, and the best one
+beats it by <strong>0.06 points</strong> at the median (an upper bound:
+the best of ~73 noisy estimates is biased up). Four possessions show
+what the framework sees.</p>
+<p><strong>1. He found the move: Walter Tavares (#22, Real Madrid), dive
+to a dunk.</strong> Three seconds before the catch, 26 ft out, the
+surface already points at the rim: a dive ending 10 ft out is worth
++0.49 over his slower drift. He goes a beat later. At his last read, 20
+ft out, his best move is the one he makes, to within half a foot
+(+0.02). The pass comes; dunk, shotQuality 97.6.</p>
+<p><img
+src="figures/surface_chance-184439-2-89_36019.gif" /></p>
+<p><strong>2. The best move can be no move: Hugo Benítez (#2, Manresa),
+corner three.</strong> He relocates from under the rim to the corner,
+and at every read on the way the best move is worth at most 0.03 more
+than his. In the corner, every reachable spot is red: the best move is
+to stay (+0.01). He stays, catches and hits the three (shotQuality
+45.8).</p>
+<p><img
+src="figures/surface_chance-114243-4-196_59183.gif" /></p>
+<p><strong>3. The roll he didn’t take: Aleksander Balcerowski (#2,
+Málaga), after a ball screen.</strong> He screens for Nihad Dedovic
+(#14). 0.7 s later, two defenders are still tangled up in the screen
+within 6 ft of him, and the whole lane in front of him is blue. He stays
+put, 22 ft out. A roll was worth +0.79 (catch look 0.73 → 1.79), the
+kind of large gain that is partly the best-of-73 effect. Dedovic ends
+the possession with a missed stepback three.</p>
+<p><img
+src="figures/surface_chance-179612-1-15_59127.gif" /></p>
+<p><strong>4. The team left value on the floor: Gran Canaria,
+chance-114086-2-55, the possession from the introduction.</strong> Kur
+Kuath’s surface over the whole possession: at 5.7 s he drifts away from
+the rim, and stepping into the gap was worth +0.39.</p>
+<p><img
+src="figures/surface_chance-114086-2-55_19426.gif" /></p>
+<p>And all four off-ball players. At 5.7 s, the four individual bests
+together are worth +0.22; chosen together, +0.42: Labeyrie dives toward
+the rim instead of drifting up toward Kuath, and Brussino runs to the
+corner.</p>
+<figure>
+<img
+src="figures/team_chance-114086-2-55.gif"
+alt="Each on his own (left) vs as a team (right), every read of the possession." />
+<figcaption aria-hidden="true">Each on his own (left) vs as a team
+(right), every read of the possession.</figcaption>
+</figure>
+<div class="note">
+<p><strong>Note: best moves collide.</strong> Each player’s best move is
+computed with his teammates frozen. Put all four off-ball players on
+their best moves at once and in <strong>29%</strong> of moments two of
+them end within 5 ft of each other (real players: 7.5%), like Robertson
+and Kuath in the introduction. Moving all four at once gains +0.28
+points, not the +0.45 their solo gains add up to. Choosing the moves
+<em>together</em> (the player with the most to gain first, the defense
+reacting, the others re-scored around him) gets +0.40, better in 96% of
+moments and in all 10 games.</p>
+<figure>
+<img
+src="figures/coord_chance-114086-2-55.png"
+alt="Each off-ball player’s best move with his teammates frozen (left) and the four moves chosen together (right)." />
+<figcaption aria-hidden="true">Each off-ball player’s best move with his
+teammates frozen (left) and the four moves chosen together
+(right).</figcaption>
+</figure>
+</div>
+<div class="note">
+<p><strong>Note: when a cut is worth the most.</strong> The same
+coverage and split attention that move the ghosts also say <em>when</em>
+to go. The best rim cut (ending within 12 ft of the rim, at least 6 ft
+closer) is worth <strong>0.24 points</strong> when the defender has left
+the line between his man and the ball (angle under 60°), and 0.05 when
+he sits on it. It is worth 0.17 when the defender is splitting his
+attention between two men, 0.04 when he is locked on. His distance from
+his guarding point matters a third as much as the angle: close is not
+the same as in position. All of this holds in 10 of 10 games, and
+players take little of it: at angles under 60°, the real move gains 0.02
+of the 0.24 available.</p>
+<p><img
+src="figures/when_cut.png" /></p>
+</div>
+<h1 id="limits">Limits</h1>
+<ul>
+<li><strong>Cuts are scored against a typical defense, not an optimal
+one.</strong> The ghosts imitate how ACB defenses react; they don’t
+minimize openness. If anything they defend slightly <em>tidier</em> than
+real teams (they leave a little less open attention), so they don’t hand
+cuts free value. A perfect defense would take away more of it.</li>
+<li><strong>Upper bound.</strong> The best move is a maximum over about
+73 noisy estimates, so “value left” is inflated. The coordinated plan
+maximizes four times and is inflated more. Rankings and the shape of the
+surface are more trustworthy than the level.</li>
+<li><strong>Does moving well win?</strong> Offenses whose players move
+better score more in that chance (8/10 games), but the shot they get is
+not better by shotQuality. Shooters’ moves before the catch are only
+slightly better than their teammates’ (66th vs 64th percentile). We
+don’t claim the surface predicts points.</li>
+<li><strong>Pass value is narrow.</strong> It is the value of the next
+pass, assuming one happens. It leaves out the holder’s own shot,
+turnovers and interceptions, and what the receiver does after the catch:
+every catch is scored as a catch-and-shoot. This flatters catches near
+the rim, where a big may not shoot.</li>
+<li><strong>The rest of the offense replays what happened</strong> when
+one player is scored alone. Teammates’ paths were a reaction to the
+mover’s <em>real</em> move.</li>
+<li><strong>Bodies are not obstacles, and screens aren’t moves.</strong>
+Paths ignore players in the way. A screener gets no credit for the man
+he frees.</li>
+<li><strong>10 games.</strong> The patterns hold game by game, but 10
+games are too few to rank players: a player’s average move quality is
+only moderately stable between the two halves of a game (r = 0.35).</li>
+</ul>
+<h1 id="references">References</h1>
+<p>Cervone, D’Amour, Bornn &amp; Goldsberry (2016). A multiresolution
+stochastic process model for predicting basketball possession outcomes.
+<em>Journal of the American Statistical Association</em> 111(514).</p>
+<p>Fernández &amp; Bornn (2018). Wide open spaces: a statistical
+technique for measuring space creation in professional soccer. <em>MIT
+Sloan Sports Analytics Conference</em>.</p>
+<p>Franks, Miller, Bornn &amp; Goldsberry (2015). Characterizing the
+spatial structure of defensive skill in professional basketball.
+<em>Annals of Applied Statistics</em> 9(1).</p>
+<p>Spearman (2018). Beyond expected goals. <em>MIT Sloan Sports
+Analytics Conference</em>.</p>
+</body>
+</html>
