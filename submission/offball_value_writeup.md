@@ -9,6 +9,8 @@ Pablo Landeros & Pawel Kapuscinski
 Basketball is played with one ball. At any moment, four of the five attackers don't have it. If one of them makes a
 great cut and the shot rims out, the box score has no idea it happened. So we asked: **what is a cut worth, in points?**
 
+To answer that, we build a **value map** for each player without the ball. Every 0.4 seconds, we simulate the spots each off-ball player could reach in the next 1.2 seconds and estimate how many points the offense's next pass would be worth if he went to each one. We then fill in the space between those spots to get a continuous surface of what every reachable spot on the floor is worth. The value of a cut is how much better its end point is than staying put.
+
 ## Great cut. No basket. No stat.
 
 Here's a play we kept coming back to. Gran Canaria against Barcelona, first quarter. Mike Tobey (#18) hands the ball to

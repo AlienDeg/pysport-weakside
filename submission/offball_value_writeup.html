@@ -211,6 +211,13 @@
 attackers don’t have it. If one of them makes a great cut and the shot
 rims out, the box score has no idea it happened. So we asked:
 <strong>what is a cut worth, in points?</strong></p>
+<p>To answer that, we build a <strong>value map</strong> for each player
+without the ball. Every 0.4 seconds, we simulate the spots each off-ball
+player could reach in the next 1.2 seconds and estimate how many points
+the offense’s next pass would be worth if he went to each one. We then
+fill in the space between those spots to get a continuous surface of
+what every reachable spot on the floor is worth. The value of a cut is
+how much better its end point is than staying put.</p>
 <h2 id="great-cut.-no-basket.-no-stat.">Great cut. No basket. No
 stat.</h2>
 <p>Here’s a play we kept coming back to. Gran Canaria against Barcelona,
