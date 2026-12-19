@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>What is a cut worth?</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  html,body{background:#fff !important;color:#1f2328 !important;color-scheme:light}
+  body{max-width:820px;margin:2rem auto;padding:0 1rem;font-family:-apple-system,Helvetica,Arial,sans-serif;line-height:1.6}
+  img{max-width:100%}figcaption{font-size:.9em;color:#555;text-align:center}
+  table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:.3rem .7rem}
+  code{background:#f3f3f3;color:#1f2328}
+  </style>
+  <script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,theme:"default"});</script>
+  <style>
+  /* stage colours = the boxes in figures/pipeline.png (pipeline_fig.py: ST) */
+  .stage{margin:1.6rem 0}
+  .stage h2{color:var(--c)}
+  .stage h3{color:var(--c)}
+  .s1{--c:#a87600;--t:#fdf0c8}.s2{--c:#00936f;--t:#cdf3ea}.s3{--c:#1f6ac0;--t:#d6e6fa}.s4{--c:#8e44ad;--t:#f3dcfa}
+  .c1,.c2,.c3,.c4{font-weight:600;padding:0 .3rem;border-radius:4px}
+  .c1{color:#a87600;background:#fdf0c8}.c2{color:#00936f;background:#cdf3ea}.c3{color:#1f6ac0;background:#d6e6fa}.c4{color:#8e44ad;background:#f3dcfa}
+  </style>
+  <style>.note{background:#f6f7f9;border:1px solid #e3e6ea;border-radius:8px;padding:.2rem 1.1rem;margin:1.4rem 0;font-size:.95em}</style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h1 id="what-is-a-cut-worth">What is a cut worth?</h1>
+<p><em>Valuing off-ball movement in basketball</em></p>
+<p>Pablo Landeros &amp; Pawel Kapuscinski</p>
+<h1 id="introduction">Introduction</h1>
+<p>Basketball is played with one ball. At any moment, four of the five
+attackers don’t have it. If one of them makes a great cut and the shot
+rims out, the box score has no idea it happened. So we asked:
+<strong>what is a cut worth, in points?</strong></p>
+<p>To answer that, we build a <strong>continuous value map</strong> for
+each player without the ball. Every 0.4 seconds, we simulate the spots
+each off-ball player could reach in the next 1.2 seconds and estimate
+how many points the offense’s next pass would be worth if it went to
+each one. We then fill in the space between those spots to get a
+continuous surface of what every reachable spot on the floor is worth.
+The value of an off-ball move is how much better its end point is than
+staying put.</p>
+<h2 id="great-cut.-no-basket.-no-stat.">Great cut. No basket. No
+stat.</h2>
+<p>Here’s a play we kept coming back to. Gran Canaria against Barcelona,
+first quarter. Mike Tobey (#18) hands the ball to Kassius Robertson and
+sets a screen. The defense reacts and blitzes the ball, so Tobey cuts
+into the open lane. Robertson finds him and he misses, so officially
+nothing happened. But even though the shot did not go in, he still
+created a very good look.</p>
+<figure>
+<img src="figures/tobey_play.gif"
+alt="The play from above. The map shows what every spot Tobey could reach is worth compared with staying put: blue is better, red is worse. Dashed: what he really did. Star: his best move." />
+<figcaption aria-hidden="true">The play from above. The map shows what
+every spot Tobey could reach is worth compared with staying put: blue is
+better, red is worse. Dashed: what he really did. Star: his best
+move.</figcaption>
+</figure>
+<h2 id="how-much-was-the-cut-worth">How much was the cut worth?</h2>
+<p>Players who constantly create value with off-ball moves like this are
+easily overlooked by traditional box score stats. With our model, we
+want to give them credit. For this cut, that’s <strong>+0.13
+points</strong>.</p>
+<figure>
+<img src="figures/tobey_cut.png"
+alt="Tobey’s cut. The thick arrow is the 1.2 s we put a value on." />
+<figcaption aria-hidden="true">Tobey’s cut. The thick arrow is the 1.2 s
+we put a value on.</figcaption>
+</figure>
+<h2 id="how-every-move-gets-a-number">How every move gets a number</h2>
+<p><strong>To value an off-ball move, we need four
+components:</strong></p>
+<ol type="1">
+<li><span class="c1"><strong>Look value</strong></span>: how good would
+his shot be?</li>
+<li><span class="c2"><strong>Pass value</strong></span>: how likely is
+the ball to get there, and what is the look worth if it does?</li>
+<li><span class="c3"><strong>Defense</strong></span>: how would the
+defense react?</li>
+<li><span class="c4"><strong>Off-ball movement</strong></span>: where
+could he go? Combine the other three and score every move he could
+make.</li>
+</ol>
+<figure>
+<img src="figures/method.png"
+alt="How the four components come together. Coloured boxes are the components, dashed arrows are what one hands to the next." />
+<figcaption aria-hidden="true">How the four components come together.
+Coloured boxes are the components, dashed arrows are what one hands to
+the next.</figcaption>
+</figure>
+<p>What we get is a <strong>move-value surface</strong> for any player
+at any moment: a map of where he could go in the next 1.2 s and what
+each spot is worth, with the defense reacting.</p>
+<figure>
+<img src="figures/tobey_reachable_value.png"
+alt="Tobey’s move-value surface as he starts his cut: every spot he can reach, coloured by the value of the offense’s next pass. Star: best move. Dashed: what he really did." />
+<figcaption aria-hidden="true">Tobey’s move-value surface as he starts
+his cut: every spot he can reach, coloured by the value of the offense’s
+next pass. Star: best move. Dashed: what he really did.</figcaption>
+</figure>
+<h1 id="data">Data</h1>
+<p>For this competition, we had SkillCorner tracking (25 Hz) and events
+for 10 open Liga ACB games. We use every live half-court frame, every
+0.4 s, where the same player holds the ball for the next 1.2 s:
+<strong>16,261 moments and 65,044 off-ball player-moments</strong>.</p>
+<p>We never score a game with a model that learned from it. Each game
+gets its own look, pass and defense models, trained on the other nine to
+keep the evaluation as fair and unbiased as possible.</p>
+<p><img src="figures/held_out_games.png" /></p>
+<h1 id="four-components-to-value-a-move">Four components to value a
+move</h1>
+<h2 id="look-value-what-is-a-shot-worth">1) Look value: what is a shot
+worth?</h2>
+<p>When Tobey gets the ball, he’s 12 ft from the rim with a defender 4
+ft away. That look is worth <strong>0.83 points</strong>.</p>
+<p>So we built a frame-level shot-make model that scores a shot from any
+spot, given the spatial configuration of defenders, teammates and motion
+features of the ball handler. This model is a gradient-boosted model
+(xgboost) with 32 inputs trained on SkillCorner’s shotQuality index,
+their estimate of the make probability, rather than on makes and misses:
+the same information with far less noise. As such, the final look value
+is computed as:</p>
+<p><span class="math display">\[\text{look value} = P(\text{make})
+\times (2 \text{ or } 3 \text{ points})\]</span></p>
+<figure>
+<img src="figures/tobey_look.png"
+alt="What the model sees when Tobey gets the ball." />
+<figcaption aria-hidden="true">What the model sees when Tobey gets the
+ball.</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Variables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shooter</td>
+<td>distance and angle to the rim; speed, acceleration, direction of
+motion relative to the rim</td>
+</tr>
+<tr>
+<td>Closest teammate</td>
+<td>distance, angle, speed, acceleration, direction of motion relative
+to the shooter</td>
+</tr>
+<tr>
+<td>Closest defender</td>
+<td>distance, angle, speed, acceleration, direction of motion relative
+to the shooter</td>
+</tr>
+<tr>
+<td>Second-closest defender</td>
+<td>distance, angle, speed, acceleration, direction of motion relative
+to the shooter</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>shot clock, period, dribbles before the shot (0 at a catch), rim
+distance × shot clock</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check:</strong> on 1,407 held-out shots it explains 55% of
+the variance in shotQuality, and it predicts real makes better than the
+same model trained on makes and misses in <strong>10 of 10</strong>
+games (log-loss 0.637 vs 0.659).</p>
+<p>Scored at every attacker’s spot in every frame, it draws the shot
+chart you’d expect: higher expected points at the rim and outside the
+arc.</p>
+<figure>
+<img src="figures/look_heatmap.png"
+alt="The average look across the floor, in expected points per shot." />
+<figcaption aria-hidden="true">The average look across the floor, in
+expected points per shot.</figcaption>
+</figure>
+<h2 id="pass-value-what-is-the-next-pass-worth">2) Pass value: what is
+the next pass worth?</h2>
+<p>A good look only matters if the ball gets there. To assess how likely
+the ball is to get to each player, two models answer the question:</p>
+<ul>
+<li><strong>Who gets the pass:</strong> a logit over the four teammates,
+from pass length, the passing lane, the closest defender and the
+distance to the rim.</li>
+<li><strong>Where he catches it:</strong> a moving receiver doesn’t
+catch the ball where he stands. We use a conditional kernel density
+estimate, with weights from a random forest, to get a continuous map of
+the spots where he is likely to catch it.</li>
+</ul>
+<p>Then, since we already have the value of a shot taken from any
+spatial configuration, the pass value is expressed as:</p>
+<p><span class="math display">\[\text{pass value} = \sum_{k=1}^{4}
+P(\text{pass to } k) \times \mathbb{E}\big[\text{look value at }
+k\text{&#39;s catch spot}\big]\]</span></p>
+<p>Tobey gets the next pass <strong>75%</strong> of the time, and his
+look is worth <strong>1.30 points</strong>. Add up all four teammates,
+and Robertson’s next pass is worth <strong>1.26</strong>.</p>
+<figure>
+<img src="figures/tobey_pass.png"
+alt="Left: where the next catch is expected, with each teammate’s pass probability. Middle: the look value if the ball were there. Right: the two combined, the value where the ball is likely to go." />
+<figcaption aria-hidden="true">Left: where the next catch is expected,
+with each teammate’s pass probability. Middle: the look value if the
+ball were there. Right: the two combined, the value where the ball is
+likely to go.</figcaption>
+</figure>
+<p><strong>Note: The pass model is descriptive.</strong> Because of how
+it is built, its output describes where passes usually go, not where
+they should go. A move that gets a player open where passers never look
+gets little credit.</p>
+<h2 id="defense-how-would-they-react">3) Defense: how would they
+react?</h2>
+<p>Since we are generating hypothetical movements for the offensive
+players, <em>a hypothetical move requires a hypothetical defensive
+reaction</em>. Defenders aren’t just going to stand there and watch if a
+player cuts to the basket rather than drifting away from it. Moving
+changes the defense. This component predicts how, and it is where
+coverage and entropy come in.</p>
+<p><strong>Change the move and the defense changes.</strong> If Tobey
+pops instead of cutting, the defenders end up in different places. That
+play never happened, so we can’t use what Barcelona really did. We need
+a model of how teams in this league defend.</p>
+<figure>
+<img src="figures/tobey_cut_vs_pop.gif"
+alt="The same moment, two moves, each with its own simulated defense. Left: the cut Tobey really made. Right: he pops instead." />
+<figcaption aria-hidden="true">The same moment, two moves, each with its
+own simulated defense. Left: the cut Tobey really made. Right: he pops
+instead.</figcaption>
+</figure>
+<p>The cut ends with 2 ft of space and the pop with 8, but a lot further
+from the rim.</p>
+<h3 id="who-is-guarding-whom">Who is guarding whom?</h3>
+<p>In their paper, <em>Characterizing the spatial structure of defensive
+skill in professional basketball</em>, Franks, Miller, Bornn &amp;
+Goldsberry (2015) found a way to derive from tracking data that
+<strong>a defender guards a point, not the man.</strong> The spot a
+defender should be in to guard attacker <em>k</em> is a mix of the man,
+the ball and the hoop:</p>
+<p><span class="math display">\[\mu_k = w_o O_k + w_b B + w_h
+H\]</span></p>
+<p>Each defender’s attention is a softmax over the five guarding points,
+so the closest defender to a shooter can be guarding someone else.
+Fitted on SkillCorner’s matchups, our weights (0.63 / 0.14 / 0.23) land
+almost exactly on Franks’ NBA ones (0.62 / 0.11 / 0.27).</p>
+<p>From that 5×5 attention table we get:</p>
+<ul>
+<li><strong>Coverage</strong> (column sum): how many defenders’ worth of
+attention is on an attacker. 1 = guarded, 2 = doubled, 0 = left
+alone.</li>
+<li><strong>Split attention</strong> (row entropy): is the defender
+locked on one man or caught between two?</li>
+</ul>
+<p><strong>Screens split attention.</strong> A screen doesn’t have to
+beat a defender physically. It’s enough to make two defenders unsure who
+has whom. The same happens on a drive, when a help defender is caught
+between his man and the ball:</p>
+<figure>
+<img src="figures/explainer_coaches.gif"
+alt="A drive in coach language: the corner defender’s attention slides from his man to the driver, then the kick-out." />
+<figcaption aria-hidden="true">A drive in coach language: the corner
+defender’s attention slides from his man to the driver, then the
+kick-out.</figcaption>
+</figure>
+<h3 id="the-simulated-defense">The simulated defense</h3>
+<p>A neural network predicts where every defender goes in the next 0.4
+s, from the positions and velocities of all ten players and the ball,
+plus coverage and how split the defender’s attention is.</p>
+<p>We train this model and predict the defender’s position 0.4 s later.
+In order to match the points in time established on our projected
+movement model, we roll it forward three steps (1.2 s) against the new
+move, then compute the pass value (2) on the result. It is worth noting
+that given the type of data and sample size we have, this model
+<strong>imitates how ACB defenses react; it is not an optimal defense
+model.</strong></p>
+<p><strong>Validating the model:</strong> on the 65,044 moves players
+really made, the simulated defense ends up as close to the mover as the
+real one did: <strong>0.02 ft apart on average</strong>, correlation
+0.90. It only lags on players moving <em>away</em> from the rim, where
+it gives about 0.4 ft too much room.</p>
+<figure>
+<img src="figures/defense_check.png"
+alt="Distance from the mover to his closest defender after 1.2 s, simulated vs real." />
+<figcaption aria-hidden="true">Distance from the mover to his closest
+defender after 1.2 s, simulated vs real.</figcaption>
+</figure>
+<h2 id="off-ball-movement-what-was-the-cut-worth">4) Off-ball movement:
+what was the cut worth?</h2>
+<p><strong>Where can the player actually go?</strong> A player can’t
+teleport. He is already moving in a certain direction, and that limits
+the spots he can reach in the next 1.2 seconds. To find them, we start
+from his current position and velocity and simulate what happens if he
+accelerates in a given direction for the full 1.2 s. We repeat this for
+24 directions, evenly spaced around him, and four levels of effort: 25%,
+50%, 75% and 100% of an attacker’s top acceleration.</p>
+<p>To keep the moves realistic, we take the limits from the data: the
+99th percentile of attackers’ acceleration (19.9 ft/s²) and speed (15.6
+ft/s) across the 10 games. Because every path starts from his current
+velocity, continuing the way he is already moving takes him further than
+turning around.</p>
+<p>That gives 96 simulated moves. We add three more: keeping his current
+velocity, braking to a stop, and the move he really made. After dropping
+the ones that end out of bounds, we are left with about 73 moves per
+player-moment on average. Tobey, with open floor all around him, has all
+99.</p>
+<figure>
+<img src="figures/tobey_reachable.png"
+alt="Every spot Tobey can reach in the next 1.2 s. Dashed: what he really did." />
+<figcaption aria-hidden="true">Every spot Tobey can reach in the next
+1.2 s. Dashed: what he really did.</figcaption>
+</figure>
+<p><strong>What each move is worth.</strong> Now we can score every move
+he could make. Each one gets its own reaction from the defense model
+(3), then its pass value (2). The ball and the other four attackers
+follow the recording. Yellow is worth more, purple is worth less:</p>
+<figure>
+<img src="figures/tobey_reachable_value.png"
+alt="The same moves, coloured by the value of the offense’s next pass. Star: best move. Dashed: what he really did." />
+<figcaption aria-hidden="true">The same moves, coloured by the value of
+the offense’s next pass. Star: best move. Dashed: what he really
+did.</figcaption>
+</figure>
+<p><strong>What the cut was worth.</strong> To answer this, we compare
+the action with staying put, against the same simulated defense:</p>
+<p><span class="math display">\[\text{value of the cut} = \text{pass
+value if he cuts} - \text{pass value if he stays} = 1.047 - 0.914 =
+\mathbf{+0.13}\]</span></p>
+<p>We then interpolate between these reachable points to get a smooth
+value surface of the places on the floor the player can move to:</p>
+<figure>
+<img src="figures/tobey_cut_value.png"
+alt="Every spot compared with staying put. Blue is better, red is worse." />
+<figcaption aria-hidden="true">Every spot compared with staying put.
+Blue is better, red is worse.</figcaption>
+</figure>
+<p>In this case, the Tobey cut provided 0.13 points. That sounds small,
+but it’s about one second of movement without the ball, and it’s in the
+<strong>top 6%</strong> of the 65,044 player-moments we measured.</p>
+<p>It also isn’t only about his own shot. By cutting, Tobey’s look goes
+from 0.83 to 1.07, and the chance that the pass goes to Metu, with a
+0.99 look, goes from 32% to 54%. The value counts the mover’s own look
+<em>and</em> what his move does for his teammates.</p>
+<h3 id="was-there-something-better">Was there something better?</h3>
+<p>One question that naturally arises when creating a value framework is
+whether the player is finding the optimal action compared to the model
+outputs. To answer that, we compare every move available in his value
+map with the one he really made:</p>
+<p><span class="math display">\[\Delta V = \text{future pass
+value(move)} - \text{future pass value(his real move)}\]</span></p>
+<p>For Tobey, a slightly straighter run to the free throw line was worth
+0.14 more. However, <strong>the best move is normally an upper
+bound.</strong> It is the best of about 73 estimates, so any single
+point might be a bit inflated. The actual shape of the surface is more
+trustworthy than the point estimates.</p>
+<h1 id="results">Results</h1>
+<p>In this section we showcase some other plays where off-ball movement
+results in a good scoring opportunity, through the lens of our
+framework.</p>
+<p><strong>1. He found the move: Walter Tavares (#22, Real Madrid), dive
+to a dunk.</strong> Three seconds before the catch, 26 ft out, the
+surface already points at the rim: a dive is worth +0.49 over his slower
+drift. He goes a beat later. At his last read, his best move is the one
+he makes, to within half a foot. The pass comes, and he dunks it.</p>
+<p><img src="figures/surface_chance-184439-2-89_36019.gif" /></p>
+<p><strong>2. The best move can be no move: Hugo Benítez (#2, Manresa),
+corner three.</strong> He relocates from under the rim to the corner,
+and once he’s there every other spot is red. He stays, catches and hits
+the three.</p>
+<p><img src="figures/surface_chance-114243-4-196_59183.gif" /></p>
+<p><strong>3. The roll he didn’t take: Aleksander Balcerowski (#2,
+Málaga), after a ball screen.</strong> Two defenders are still tangled
+up in the screen and the whole lane in front of him is blue. He stays
+put, 22 ft out. A roll was worth +0.79. The possession ends with a
+missed stepback three.</p>
+<p><img src="figures/surface_chance-179612-1-15_59127.gif" /></p>
+<h2 id="when-is-a-cut-worth-the-most">When is a cut worth the most?</h2>
+<p>Tobey went when the defense had committed to the ball, and that’s the
+pattern in all 10 games. The best cut to the rim is worth <strong>0.24
+points</strong> when the defender has left the line between his man and
+the ball, and 0.05 when he sits on it. It’s worth 0.17 when the defender
+is splitting his attention between two men, and 0.04 when he’s locked
+on.</p>
+<p>Players take little of it: when the line is open, the real move gains
+0.02 of the 0.24 available.</p>
+<p><img src="figures/when_cut.png" /></p>
+<h2 id="best-moves-collide">Best moves collide</h2>
+<p>One caveat we found is that each player’s best move is computed with
+his teammates frozen. However, this is far from actual basketball
+dynamics. Sometimes players should move in a different direction than a
+teammate to avoid bringing a defender over to him. So when we ran the
+simulations and put all four off-ball players on their best moves at
+once, two of them ended within 5 ft of each other in
+<strong>29%</strong> of moments (real players: 7.5%). They’d be stepping
+on each other’s toes.</p>
+<p>We alleviate this by choosing the moves <em>together</em> and
+accounting for teammates’ moves, one player at a time:</p>
+<ol type="1">
+<li>We score every reachable move for all four off-ball players, and the
+one with the most to gain goes first. His best move is locked in.</li>
+<li>We re-score the remaining players with that move in place, so their
+options now account for where he is going and how the defense reacts to
+him.</li>
+<li>The next player with the most to gain picks his best move, as long
+as it doesn’t end within 5 ft of a teammate’s chosen spot or pass within
+3.5 ft of his path.</li>
+<li>We repeat until all four players have a move. If nothing fits for a
+player, he keeps the move he really made.</li>
+</ol>
+<p>Choosing the moves together gains the offense <strong>+0.40
+points</strong> on its next pass, against <strong>+0.28</strong> when
+everyone takes his own best move at once, and it is better in 96% of
+moments.</p>
+<figure>
+<img src="figures/coord_chance-114086-2-55.png"
+alt="Each off-ball player’s best move with his teammates frozen (left) and the four moves chosen together (right)." />
+<figcaption aria-hidden="true">Each off-ball player’s best move with his
+teammates frozen (left) and the four moves chosen together
+(right).</figcaption>
+</figure>
+<h1 id="applications">Applications</h1>
+<p>This works on any game with SkillCorner tracking, so the framework to
+value off-ball movement can easily be extended via our API to any
+chance. The code, the trained models and the viewer are in <a
+href="../README.md">the repo</a>.</p>
+<h2 id="video-analysis">Video analysis</h2>
+<p>The ability to quantify off-ball movement enables us to quickly pull
+up the possessions where an off-ball move really mattered. Instead of
+watching a full game to find them, an analyst can sort every chance by
+the value a player added, or by the value he left on the floor, and go
+straight to those clips.</p>
+<p>From there, the viewer lets us pick a play and a player and ask: what
+if he’d taken another path off that screen? In the play below, Robertson
+comes off a screen and drifts away from the basket. The surface shows
+that staying along the arc was the better option, and by how much.</p>
+<figure>
+<img src="figures/robertson_what_if.png"
+alt="Robertson comes off a screen and drifts out (dashed). Another path was worth +0.62." />
+<figcaption aria-hidden="true">Robertson comes off a screen and drifts
+out (dashed). Another path was worth +0.62.</figcaption>
+</figure>
+<h2 id="coaching">Coaching</h2>
+<p>The same surface can be used as a teaching tool. Rather than telling
+a player that he should have cut, a coach can show him where the space
+was, how the defense would likely have reacted, and which teammate would
+have benefited. It also helps to teach <em>when</em> to go: the best
+cuts come when the defender loses the line between his man and the ball,
+or is caught between two men. And since we can choose the four moves
+together, it can be used to study the spacing of the whole team, not
+just one player.</p>
+<h2 id="scouting-and-player-development">Scouting and player
+development</h2>
+<p>With a tool like this, scouts can start to measure who reads the
+floor well without the ball. Two players with the same box score can be
+very different off the ball: one finds the open spot possession after
+possession, and the other stands and watches. Comparing each player’s
+real moves with the ones he could have made puts a number on that
+difference.</p>
+<p>For player development, the same comparison can be tracked over time
+and split by situation, such as after setting a screen, after a handoff
+or on the weak side, to see which reads a player already makes and which
+ones he needs to work on. Ranking players reliably would take more than
+the 10 games we have here, but the framework is ready for a full season
+of data.</p>
+<h1 id="limitations-and-future-work">Limitations and future work</h1>
+<ul>
+<li><strong>The defense is typical, not optimal.</strong> The model is
+trained on what ACB defenses usually do. A perfect one that minimizes
+coverage holes would take away more value.</li>
+<li><strong>The best move is an upper bound.</strong> It’s the best of
+about 73 estimates, so any single point might be a bit inflated. The
+shape of the surface is more trustworthy than the point estimates.</li>
+<li><strong>Pass value is narrow.</strong> It’s the value of the next
+pass, assuming one happens. It leaves out the holder’s own shot,
+turnovers, and what the receiver does after the catch.</li>
+<li><strong>Bodies are not fully accounted for as obstacles.</strong>
+There may be bodies in the way of a simulated path, and the arrival
+times don’t reflect that.</li>
+<li>We are not solving basketball, but trying to build a tool that helps
+understand the sport better. And a great cut is worth something, even
+when the shot doesn’t fall.</li>
+</ul>
+<h1 id="references">References</h1>
+<p>Cervone, D’Amour, Bornn &amp; Goldsberry (2016). A multiresolution
+stochastic process model for predicting basketball possession outcomes.
+<em>Journal of the American Statistical Association</em> 111(514).</p>
+<p>Fernández &amp; Bornn (2018). Wide open spaces: a statistical
+technique for measuring space creation in professional soccer. <em>MIT
+Sloan Sports Analytics Conference</em>.</p>
+<p>Franks, Miller, Bornn &amp; Goldsberry (2015). Characterizing the
+spatial structure of defensive skill in professional basketball.
+<em>Annals of Applied Statistics</em> 9(1).</p>
+<p>Spearman (2018). Beyond expected goals. <em>MIT Sloan Sports
+Analytics Conference</em>.</p>
+</body>
+</html>

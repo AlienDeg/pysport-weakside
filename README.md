@@ -51,7 +51,7 @@ $$\Delta V = \text{future pass value(move)} - \text{future pass value(his real m
 The main thing is the tool. Pick a play and a player, hit play, and the chart shows what every spot he could
 reach was worth, along with his best move and the one he made.
 
-The full method and results are in the [write-up](submission/draft_offball_v0.md). Every number in it is in
+The full method and results are in the [write-up](submission/offball_value_writeup.md). Every number in it is in
 [this table](analysis/RESULTS.md), and `report/` turns a single game into an HTML page.
 
 All of this is built on 10 open SkillCorner games from one league and one season. It's a small sample, we don't try to pretend otherwise. 
