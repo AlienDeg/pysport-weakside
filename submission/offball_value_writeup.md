@@ -85,8 +85,8 @@ A good look only matters if the ball gets there. To assess how likely the ball i
 
 * **Who gets the pass:** a logit over the four teammates, from pass length, the passing lane, the closest defender and the
   distance to the rim.
-* **Where he catches it:** a moving receiver doesn't catch the ball where he stands, so we spread each receiver over the
-  spots where he would catch it.
+* **Where he catches it:** a moving receiver doesn't catch the ball where he stands. We use a conditional kernel density estimate,
+  with weights from a random forest, to get a continuous map of the spots where he is likely to catch it.
 
 Then, since we already have the value of a shot taken from any spatial configuration, the pass value is expressed as:
 
@@ -167,7 +167,7 @@ and the other four attackers follow the recording. Yellow is worth more, purple 
 
 $$\text{value of the cut} = \text{pass value if he cuts} - \text{pass value if he stays} = 1.047 - 0.914 = \mathbf{+0.13}$$
 
-We then interpolate between these reachable points to get a smooth density value surface of the places on the floor the player can move to:
+We then interpolate between these reachable points to get a smooth value surface of the places on the floor the player can move to:
 
 ![Every spot compared with staying put. Blue is better, red is worse.](figures/tobey_cut_value.png)
 
@@ -179,7 +179,7 @@ teammates.
 
 ### Was there something better?
 
-One question that naturally arises when creating a value framework is whether the player is finding the optimal action compared to the model outputs. To answer that, we compare every move available in his density map with the one he really made:
+One question that naturally arises when creating a value framework is whether the player is finding the optimal action compared to the model outputs. To answer that, we compare every move available in his value map with the one he really made:
 
 $$\Delta V = \text{future pass value(move)} - \text{future pass value(his real move)}$$
 

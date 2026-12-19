@@ -367,8 +367,9 @@ the ball is to get to each player, two models answer the question:</p>
 from pass length, the passing lane, the closest defender and the
 distance to the rim.</li>
 <li><strong>Where he catches it:</strong> a moving receiver doesn’t
-catch the ball where he stands, so we spread each receiver over the
-spots where he would catch it.</li>
+catch the ball where he stands. We use a conditional kernel density
+estimate, with weights from a random forest, to get a continuous map of
+the spots where he is likely to catch it.</li>
 </ul>
 <p>Then, since we already have the value of a shot taken from any
 spatial configuration, the pass value is expressed as:</p>
@@ -507,8 +508,7 @@ the action with staying put, against the same simulated defense:</p>
 value if he cuts} - \text{pass value if he stays} = 1.047 - 0.914 =
 \mathbf{+0.13}\]</span></p>
 <p>We then interpolate between these reachable points to get a smooth
-density value surface of the places on the floor the player can move
-to:</p>
+value surface of the places on the floor the player can move to:</p>
 <figure>
 <img src="figures/tobey_cut_value.png"
 alt="Every spot compared with staying put. Blue is better, red is worse." />
@@ -525,7 +525,7 @@ from 0.83 to 1.07, and the chance that the pass goes to Metu, with a
 <h3 id="was-there-something-better">Was there something better?</h3>
 <p>One question that naturally arises when creating a value framework is
 whether the player is finding the optimal action compared to the model
-outputs. To answer that, we compare every move available in his density
+outputs. To answer that, we compare every move available in his value
 map with the one he really made:</p>
 <p><span class="math display">\[\Delta V = \text{future pass
 value(move)} - \text{future pass value(his real move)}\]</span></p>
